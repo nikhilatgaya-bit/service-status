@@ -75,7 +75,7 @@
 </div>
 
 <script>
-var LOOKUP_URL = 'https://script.google.com/macros/s/AKfycbwwxFvFelBGOpDmXjIxTw408k7IBIMwG3dmNwRXJIpci-yjmj4dAuUZs1gGJsqtAkJJcQ/exec';
+var LOOKUP_URL = 'PASTE_THE_STATUS_LOOKUP_WEB_APP_URL_HERE';
 
 var T = {
   en: {
@@ -101,7 +101,10 @@ var T = {
     g_collected: 'Completed', g_collectedSub: 'Your battery has been handed over. Thank you.',
     g_done: 'Completed', g_doneSub: 'This claim is complete. Thank you.',
     g_rejectedCollect: 'Claim not accepted – please collect your battery', g_rejectedCollectSub: 'The company did not accept this claim. Please visit us with your slip to collect your battery.',
-    g_rejectedDone: 'Claim not accepted', g_rejectedDoneSub: 'The battery has been returned to the customer.'
+    g_rejectedDone: 'Claim not accepted', g_rejectedDoneSub: 'The battery has been returned to the customer.',
+    s_bor: 'Battery checked - found OK',
+    g_borCollect: 'Battery found OK - please collect your battery', g_borCollectSub: 'Your battery was checked and no fault was found. Please visit us with your slip to collect it.',
+    g_borDone: 'Battery found OK - returned', g_borDoneSub: 'The battery was found OK and has been returned to the customer.'
   },
   hi: {
     title: 'क्लेम की स्थिति', job: 'जॉब आईडी', serial: 'क्लेम बैटरी का सीरियल नंबर', or: 'या', mobile: 'पंजीकृत मोबाइल नंबर', check: 'स्थिति देखें', checking: 'जाँच हो रही है…',
@@ -126,10 +129,13 @@ var T = {
     g_collected: 'पूरा हुआ', g_collectedSub: 'आपकी बैटरी आपको सौंप दी गई है। धन्यवाद।',
     g_done: 'पूरा हुआ', g_doneSub: 'यह क्लेम पूरा हो गया है। धन्यवाद।',
     g_rejectedCollect: 'क्लेम अस्वीकार हुआ – कृपया अपनी बैटरी ले जाएँ', g_rejectedCollectSub: 'कंपनी ने यह क्लेम स्वीकार नहीं किया। कृपया पर्ची के साथ आकर अपनी बैटरी ले जाएँ।',
-    g_rejectedDone: 'क्लेम अस्वीकार हुआ', g_rejectedDoneSub: 'बैटरी ग्राहक को लौटा दी गई है।'
+    g_rejectedDone: 'क्लेम अस्वीकार हुआ', g_rejectedDoneSub: 'बैटरी ग्राहक को लौटा दी गई है।',
+    s_bor: 'जाँच में बैटरी ठीक पाई गई',
+    g_borCollect: 'बैटरी ठीक पाई गई - कृपया अपनी बैटरी ले जाएँ', g_borCollectSub: 'जाँच में आपकी बैटरी में कोई खराबी नहीं मिली। कृपया अपनी पर्ची के साथ आकर बैटरी ले जाएँ।',
+    g_borDone: 'बैटरी ठीक पाई गई - लौटा दी गई', g_borDoneSub: 'बैटरी ठीक पाई गई और ग्राहक को लौटा दी गई है।'
   }
 };
-var STAGE_TONE = { checking:'wait', stockHere:'ok', stockSent:'ok', atCompany:'wait', readyPickup:'ok', collected:'ok', done:'ok', rejectedCollect:'warn', rejectedDone:'warn' };
+var STAGE_TONE = { checking:'wait', stockHere:'ok', stockSent:'ok', atCompany:'wait', readyPickup:'ok', collected:'ok', done:'ok', rejectedCollect:'warn', rejectedDone:'warn', borCollect:'ok', borDone:'ok' };
 
 var lang = 'en', last = null, lastErr = null;
 function $(id) { return document.getElementById(id); }
